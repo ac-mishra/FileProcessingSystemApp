@@ -1,0 +1,23 @@
+package com.smartfile.events;
+
+public enum EventType {
+
+    APPLICATION_STARTED,
+
+    PROCESSING_STARTED,
+
+    FILE_PROCESSED,
+
+    FILE_FAILED,
+
+    PROCESSING_COMPLETED,
+
+    THREAD_STARTED,
+
+    THREAD_COMPLETED,
+
+    THREAD_ERROR,
+
+    PROGRESS_UPDATED
+
+}
