@@ -71,7 +71,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 # 🏗 System Architecture
 
 <p align="center">
-<img src="screenshots/component diagram.png" width="90%">
+<img src="screenshots/Component Diagram.png" width="90%">
 </p>
 
 ---
@@ -81,7 +81,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Dashboard
 
 <p align="center">
-<img src="screenshots/dashboard.png" width="90%">
+<img src="screenshots/Dashboard.png" width="90%">
 </p>
 
 ---
@@ -89,7 +89,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## File Processing
 
 <p align="center">
-<img src="screenshots/file processing.png" width="90%">
+<img src="screenshots/File Processing.png" width="90%">
 </p>
 
 ---
@@ -97,7 +97,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Analytics
 
 <p align="center">
-<img src="screenshots/analytics.png" width="90%">
+<img src="screenshots/Analytics.png" width="90%">
 </p>
 
 ---
@@ -105,7 +105,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Thread Monitor
 
 <p align="center">
-<img src="screenshots/Thread monitor.png" width="90%">
+<img src="screenshots/Thread Monitor.png" width="90%">
 </p>
 
 ---
@@ -113,7 +113,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Benchmark
 
 <p align="center">
-<img src="screenshots/benchmark.png" width="90%">
+<img src="screenshots/Benchmark.png" width="90%">
 </p>
 
 ---
@@ -121,7 +121,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Reports
 
 <p align="center">
-<img src="screenshots/reports.png" width="90%">
+<img src="screenshots/Reports.png" width="90%">
 </p>
 
 ---
@@ -131,7 +131,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## About
 
 <p align="center">
-<img src="screenshots/about.png" width="90%">
+<img src="screenshots/About.png" width="90%">
 </p>
 
 ---
@@ -141,7 +141,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Use Case Diagram
 
 <p align="center">
-<img src="screenshots/use case diagram.png" width="90%">
+<img src="screenshots/Use Case Diagram.png" width="90%">
 </p>
 
 ---
@@ -149,7 +149,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Class Diagram
 
 <p align="center">
-<img src="screenshots/class diagram.png" width="90%">
+<img src="screenshots/Class Diagram.png" width="90%">
 </p>
 
 ---
@@ -157,7 +157,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Package Diagram
 
 <p align="center">
-<img src="screenshots/package diagram.png" width="90%">
+<img src="screenshots/Package Diagram.png" width="90%">
 </p>
 
 ---
@@ -165,7 +165,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Component Diagram
 
 <p align="center">
-<img src="screenshots/component diagram.png" width="90%">
+<img src="screenshots/Component Diagram.png" width="90%">
 </p>
 
 ---
@@ -173,7 +173,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Deployment Diagram
 
 <p align="center">
-<img src="screenshots/deployment diagram.png" width="90%">
+<img src="screenshots/Deployment Diagram.png" width="90%">
 </p>
 
 ---
@@ -181,7 +181,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Activity Diagram
 
 <p align="center">
-<img src="screenshots/diagrams/activity-diagram.png" width="90%">
+<img src="screenshots/Activity Diagram.png" width="90%">
 </p>
 
 ---
@@ -189,7 +189,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Sequence Diagram
 
 <p align="center">
-<img src="screenshots/sequence diagram.png" width="90%">
+<img src="screenshots/Sequence Diagram.png" width="90%">
 </p>
 
 ---
@@ -199,7 +199,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## File Processing Flow
 
 <p align="center">
-<img src="screenshots/file processing.png" width="90%">
+<img src="screenshots/File Processing.png" width="90%">
 </p>
 
 ---
@@ -207,7 +207,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Thread Processing Flow
 
 <p align="center">
-<img src="screenshots/thread processing flowchart.png" width="90%">
+<img src="screenshots/Thread Processing Flowchart.png" width="90%">
 </p>
 
 ---
@@ -215,7 +215,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Report Generation Flow
 
 <p align="center">
-<img src="screenshots/report generation flowchart.png" width="90%">
+<img src="screenshots/Report Generation Flowchart.png" width="90%">
 </p>
 
 ---
