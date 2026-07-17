@@ -19,7 +19,9 @@ public class FileAnalysisService {
         long characterCount = 0;
 
         try (BufferedReader reader =
-                     Files.newBufferedReader(fileInfo.path(), StandardCharsets.UTF_8)) {
+                     Files.newBufferedReader(
+                             fileInfo.path(),
+                             StandardCharsets.UTF_8)) {
 
             String line;
 
@@ -39,8 +41,7 @@ public class FileAnalysisService {
 
             }
 
-            long processingTime =
-                    System.currentTimeMillis() - startTime;
+            long endTime = System.currentTimeMillis();
 
             return new ProcessingResult(
 
@@ -48,7 +49,7 @@ public class FileAnalysisService {
 
                     true,
 
-                    processingTime,
+                    endTime - startTime,
 
                     lineCount,
 
@@ -62,9 +63,7 @@ public class FileAnalysisService {
 
             );
 
-        }
-
-        catch (IOException ex) {
+        } catch (IOException ex) {
 
             return new ProcessingResult(
 

@@ -5,7 +5,12 @@ import java.awt.*;
 
 public class DashboardFrame extends JFrame {
 
-    public DashboardFrame(){
+    private static final CardLayout cardLayout = new CardLayout();
+
+    private static final JPanel contentPanel =
+            new JPanel(cardLayout);
+
+    public DashboardFrame() {
 
         setTitle("Smart File Processing & Analytics Suite");
 
@@ -15,19 +20,34 @@ public class DashboardFrame extends JFrame {
 
         setLayout(new BorderLayout());
 
-        add(new Sidebar(),BorderLayout.WEST);
+        add(new Sidebar(), BorderLayout.WEST);
 
-        JPanel content = new JPanel(new BorderLayout());
+        contentPanel.add(new DashboardPanel(), "Dashboard");
+        contentPanel.add(new FileProcessingPanel(), "File Processing");
+        contentPanel.add(new ThreadMonitorPanel(), "Thread Monitor");
+        contentPanel.add(new AnalyticsPanel(), "Analytics");
+        contentPanel.add(new BenchmarkPanel(), "Benchmark");
+        contentPanel.add(new ReportsPanel(), "Reports");
+        contentPanel.add(new SettingsPanel(), "Settings");
+        contentPanel.add(new AboutPanel(), "About");
 
-        content.add(new TopBar(),BorderLayout.NORTH);
+        JPanel main = new JPanel(new BorderLayout());
 
-        content.add(new DashboardPanel(),BorderLayout.CENTER);
+        main.add(new TopBar(), BorderLayout.NORTH);
 
-        add(content,BorderLayout.CENTER);
+        main.add(contentPanel, BorderLayout.CENTER);
+
+        add(main, BorderLayout.CENTER);
 
         setLocationRelativeTo(null);
 
         setVisible(true);
+
+    }
+
+    public static void showPage(String page) {
+
+        cardLayout.show(contentPanel, page);
 
     }
 

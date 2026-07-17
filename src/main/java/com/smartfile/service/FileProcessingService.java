@@ -2,15 +2,14 @@ package com.smartfile.service;
 
 import com.smartfile.concurrency.ThreadPoolManager;
 import com.smartfile.concurrency.WorkerTask;
-import com.smartfile.events.EventBus;
-import com.smartfile.events.EventType;
-import com.smartfile.events.ProcessingEvent;
 import com.smartfile.model.FileInfo;
 import com.smartfile.model.ProcessingResult;
 import com.smartfile.model.ProcessingStats;
 import com.smartfile.util.ExceptionHandler;
 import com.smartfile.util.FileScanner;
-
+import com.smartfile.events.EventBus;
+import com.smartfile.events.EventType;
+import com.smartfile.events.ProcessingEvent;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
@@ -19,43 +18,36 @@ import java.util.concurrent.ExecutorCompletionService;
 
 public class FileProcessingService {
 
-    private final FileScanner scanner;
-    private final ThreadPoolManager threadPoolManager;
-    private final FileAnalysisService analysisService;
-    private final ProcessingStats stats;
+    private final FileScanner scanner =
+            new FileScanner();
 
-    public FileProcessingService() {
+    private final ThreadPoolManager threadPoolManager =
+            new ThreadPoolManager();
 
-        this.scanner = new FileScanner();
-        this.threadPoolManager = new ThreadPoolManager();
-        this.analysisService = new FileAnalysisService();
-        this.stats = new ProcessingStats();
+    private final FileAnalysisService analysisService =
+            new FileAnalysisService();
 
-    }
+    private final ProcessingStats stats =
+            new ProcessingStats();
 
-    public void processFolder(Path folder) {
+    public ProcessingStats processFolder(Path folder) {
 
         stats.reset();
 
         try {
 
-            List<FileInfo> files = scanner.scan(folder);
+            List<FileInfo> files =
+                    scanner.scan(folder);
 
             stats.setTotalFiles(files.size());
 
-            EventBus.getInstance().publish(
-                    new ProcessingEvent(
-                            EventType.PROCESSING_STARTED,
-                            files.size()
-                    )
-            );
+            int threads =
+                    Math.max(
+                            2,
+                            Runtime.getRuntime().availableProcessors()
+                    );
 
-            int threadCount = Math.max(
-                    2,
-                    Runtime.getRuntime().availableProcessors()
-            );
-
-            threadPoolManager.initialize(threadCount);
+            threadPoolManager.initialize(threads);
 
             ExecutorCompletionService<ProcessingResult> completionService =
                     threadPoolManager.getCompletionService();
@@ -80,26 +72,15 @@ public class FileProcessingService {
 
                 EventBus.getInstance().publish(
                         new ProcessingEvent(
-                                result.success()
-                                        ? EventType.FILE_PROCESSED
-                                        : EventType.FILE_FAILED,
-                                result
-                        )
-                );
+                                EventType.PROGRESS_UPDATED,
+                                stats
+                        ));
 
             }
 
-            EventBus.getInstance().publish(
-                    new ProcessingEvent(
-                            EventType.PROCESSING_COMPLETED,
-                            stats
-                    )
-            );
-
-        }
-        catch (IOException |
-               InterruptedException |
-               ExecutionException ex) {
+        } catch (IOException |
+                 InterruptedException |
+                 ExecutionException ex) {
 
             ExceptionHandler.handle(ex);
 
@@ -107,16 +88,11 @@ public class FileProcessingService {
                 Thread.currentThread().interrupt();
             }
 
-        }
-        finally {
+        } finally {
 
             threadPoolManager.shutdown();
 
         }
-
-    }
-
-    public ProcessingStats getStats() {
 
         return stats;
 

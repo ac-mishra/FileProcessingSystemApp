@@ -24,4 +24,5 @@ public class WorkerTask implements Callable<ProcessingResult> {
         return analysisService.analyze(fileInfo);
 
     }
+
 }

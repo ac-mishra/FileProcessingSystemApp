@@ -10,8 +10,12 @@ public class FolderSelectionService {
 
         JFileChooser chooser = new JFileChooser();
 
+        chooser.setDialogTitle("Select Folder");
+
         chooser.setFileSelectionMode(
                 JFileChooser.DIRECTORIES_ONLY);
+
+        chooser.setAcceptAllFileFilterUsed(false);
 
         int result = chooser.showOpenDialog(null);
 

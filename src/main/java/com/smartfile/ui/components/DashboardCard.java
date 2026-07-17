@@ -12,70 +12,53 @@ public class DashboardCard extends ShadowPanel {
 
     public DashboardCard(String title,
                          String value,
-                         String icon){
+                         String icon) {
 
         super(20);
 
         setBackground(AppColors.CARD);
-
         setLayout(new BorderLayout());
 
-        setBorder(
-                BorderFactory.createEmptyBorder(
-                        20,
-                        20,
-                        20,
-                        20));
+        setBorder(BorderFactory.createEmptyBorder(
+                20,
+                20,
+                20,
+                20));
 
-        JLabel iconLabel =
-                new JLabel(icon);
+        JLabel iconLabel = new JLabel(icon);
 
         iconLabel.setFont(
                 new Font("Segoe UI Emoji",
                         Font.PLAIN,
                         32));
 
-        JLabel titleLabel =
-                new JLabel(title);
+        JLabel titleLabel = new JLabel(title);
 
-        titleLabel.setFont(
-                AppFonts.CARD_TITLE);
+        titleLabel.setFont(AppFonts.CARD_TITLE);
+        titleLabel.setForeground(AppColors.SUB_TEXT);
 
-        titleLabel.setForeground(
-                AppColors.SUB_TEXT);
+        valueLabel = new JLabel(value);
 
-        valueLabel =
-                new JLabel(value);
+        valueLabel.setFont(AppFonts.CARD_VALUE);
+        valueLabel.setForeground(AppColors.PRIMARY);
 
-        valueLabel.setFont(
-                AppFonts.CARD_VALUE);
-
-        valueLabel.setForeground(
-                AppColors.PRIMARY);
-
-        JPanel top =
-                new JPanel(new BorderLayout());
+        JPanel top = new JPanel(new BorderLayout());
 
         top.setOpaque(false);
 
-        top.add(iconLabel,
-                BorderLayout.WEST);
+        top.add(iconLabel, BorderLayout.WEST);
+        top.add(titleLabel, BorderLayout.SOUTH);
 
-        top.add(titleLabel,
-                BorderLayout.SOUTH);
-
-        add(top,
-                BorderLayout.NORTH);
-
-        add(valueLabel,
-                BorderLayout.CENTER);
-
+        add(top, BorderLayout.NORTH);
+        add(valueLabel, BorderLayout.CENTER);
     }
 
-    public void setValue(String value){
-
+    public void setValue(String value) {
         valueLabel.setText(value);
+    }
 
+    public String getValue() {
+        return valueLabel.getText();
     }
 
 }

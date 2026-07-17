@@ -10,7 +10,7 @@ import java.awt.*;
 
 public class Sidebar extends JPanel {
 
-    public Sidebar(){
+    public Sidebar() {
 
         setPreferredSize(
                 new Dimension(
@@ -35,7 +35,7 @@ public class Sidebar extends JPanel {
                         25,
                         20));
 
-        add(logo,BorderLayout.NORTH);
+        add(logo, BorderLayout.NORTH);
 
         JPanel menu = new JPanel();
 
@@ -55,23 +55,64 @@ public class Sidebar extends JPanel {
                         20,
                         10));
 
-        menu.add(new SidebarButton("Dashboard","🏠"));
+        SidebarButton dashboard =
+                new SidebarButton("Dashboard", "🏠");
 
-        menu.add(new SidebarButton("File Processing","📂"));
+        SidebarButton processing =
+                new SidebarButton("File Processing", "📂");
 
-        menu.add(new SidebarButton("Thread Monitor","🧵"));
+        SidebarButton thread =
+                new SidebarButton("Thread Monitor", "🧵");
 
-        menu.add(new SidebarButton("Analytics","📊"));
+        SidebarButton analytics =
+                new SidebarButton("Analytics", "📊");
 
-        menu.add(new SidebarButton("Benchmark","📈"));
+        SidebarButton benchmark =
+                new SidebarButton("Benchmark", "📈");
 
-        menu.add(new SidebarButton("Reports","📑"));
+        SidebarButton reports =
+                new SidebarButton("Reports", "📑");
 
-        menu.add(new SidebarButton("Settings","⚙"));
+        SidebarButton settings =
+                new SidebarButton("Settings", "⚙");
 
-        menu.add(new SidebarButton("About","ℹ"));
+        SidebarButton about =
+                new SidebarButton("About", "ℹ");
 
-        add(menu,BorderLayout.CENTER);
+        dashboard.addActionListener(e ->
+                DashboardFrame.showPage("Dashboard"));
+
+        processing.addActionListener(e ->
+                DashboardFrame.showPage("File Processing"));
+
+        thread.addActionListener(e ->
+                DashboardFrame.showPage("Thread Monitor"));
+
+        analytics.addActionListener(e ->
+                DashboardFrame.showPage("Analytics"));
+
+        benchmark.addActionListener(e ->
+                DashboardFrame.showPage("Benchmark"));
+
+        reports.addActionListener(e ->
+                DashboardFrame.showPage("Reports"));
+
+        settings.addActionListener(e ->
+                DashboardFrame.showPage("Settings"));
+
+        about.addActionListener(e ->
+                DashboardFrame.showPage("About"));
+
+        menu.add(dashboard);
+        menu.add(processing);
+        menu.add(thread);
+        menu.add(analytics);
+        menu.add(benchmark);
+        menu.add(reports);
+        menu.add(settings);
+        menu.add(about);
+
+        add(menu, BorderLayout.CENTER);
 
     }
 
