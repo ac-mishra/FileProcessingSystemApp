@@ -105,7 +105,7 @@ The application processes multiple files in parallel, monitors worker threads, v
 ## Thread Monitor
 
 <p align="center">
-<img src="screenshots/thread monitor.png" width="90%">
+<img src="screenshots/Thread monitor.png" width="90%">
 </p>
 
 ---
