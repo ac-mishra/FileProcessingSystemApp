@@ -1,8 +1,5 @@
 # 🚀 Smart File Processing & Analytics Suite
 
-<p align="center">
-  <img src="screenshots/screenshots/dashboard.png" alt="Dashboard" width="100%">
-</p>
 
 <p align="center">
 
